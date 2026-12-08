@@ -50,7 +50,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variants = {
     primary:
-      'bg-accent text-white hover:opacity-90 hover:scale-[1.02] rounded-full shadow-accent',
+      'bg-accent text-on-accent hover:opacity-90 hover:scale-[1.02] rounded-full shadow-accent',
     secondary:
       'bg-surface-2 text-primary hover:bg-border border border-border-subtle rounded-lg',
     ghost:

@@ -28,7 +28,7 @@ export const StageIndicator: React.FC<StageIndicatorProps> = ({ currentStage }) 
                 className={cn(
                   'w-8 h-8 rounded-full flex items-center justify-center font-display text-xs font-bold transition-all',
                   isDone && 'bg-accent/40 text-primary border border-accent',
-                  isActive && 'bg-accent text-white shadow-accent ring-2 ring-accent/30',
+                  isActive && 'bg-accent text-on-accent shadow-accent ring-2 ring-accent/30',
                   !isDone && !isActive && 'bg-surface-2 text-muted border border-border'
                 )}
               >

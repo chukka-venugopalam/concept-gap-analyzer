@@ -94,7 +94,7 @@ export default function InsightsPage() {
                     {entry.misconception_rate}%
                   </div>
                   <div className="text-xs text-muted">
-                    of {entry.total_evaluations} attempts
+                    of {entry.total_evaluations} learners
                   </div>
                 </div>
               </div>

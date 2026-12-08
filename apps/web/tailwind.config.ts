@@ -17,6 +17,7 @@ const config: Config = {
         secondary:   'var(--secondary)',
         muted:       'var(--muted)',
         accent:      'var(--accent)',
+        'on-accent': 'var(--on-accent)',
         'accent-dim':'var(--accent-dim)',
         known:       'var(--known)',
         'known-dim': 'var(--known-dim)',
@@ -28,9 +29,9 @@ const config: Config = {
         'misconception-dim':'var(--misconception-dim)',
       },
       fontFamily: {
-        display: ['Space Grotesk', 'sans-serif'],
-        body:    ['Inter', 'sans-serif'],
-        mono:    ['JetBrains Mono', 'monospace'],
+        display: ['var(--font-display)', 'Space Grotesk', 'sans-serif'],
+        body:    ['var(--font-body)', 'Inter', 'sans-serif'],
+        mono:    ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
       },
       boxShadow: {
         accent: 'var(--shadow-accent)',

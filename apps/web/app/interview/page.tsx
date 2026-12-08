@@ -423,7 +423,7 @@ export default function InterviewQuestionsPage() {
                   <div className="pt-1 flex justify-end">
                     <Link
                       href={`/interview/mock/${q.id}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accent/90 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent text-on-accent text-xs font-semibold hover:bg-accent/90 transition-colors"
                     >
                       <svg
                         className="w-3.5 h-3.5"

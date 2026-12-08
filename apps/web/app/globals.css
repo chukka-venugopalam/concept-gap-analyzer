@@ -1,20 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: #0A0A0F;
-  --surface: #13131A;
-  --surface-2: #1C1C27;
-  --border: #2A2A3D;
-  --border-subtle: #1E1E2E;
-  --primary: #F0F0F5;
-  --secondary: #7A7A9A;
-  --muted: #4A4A6A;
-  --accent: #6B6BF0;
-  --accent-dim: rgba(107, 107, 240, 0.09);
+/* Brand palette — 60% Ink (--bg) / 30% Indigo (--surface*) / 10% Signal (--accent).
+   Signal is for CTAs, one emphasised word per headline, key numbers and focus.
+   The four state colours below are semantic only and never used on CTAs. */
+:root,
+[data-theme="dark"] {
+  --bg: #0A0A12;
+  --surface: #14162E;
+  --surface-2: #1D2042;
+  --border: #2A2D55;
+  --border-subtle: #1E2140;
+  --primary: #F2F3FA;
+  --secondary: #9A9CC0;
+  --muted: #5E6190;
+  --accent: #C6F432;
+  --on-accent: #0A0A12;
+  --accent-dim: rgba(198, 244, 50, 0.10);
   --known: #1DB887;
   --known-dim: rgba(29, 184, 135, 0.08);
   --weak: #E8A838;
@@ -27,7 +30,7 @@
   --tier-key-dim: rgba(45, 212, 191, 0.18);
   --tier-foundational: #94A3B8;
   --tier-foundational-dim: rgba(148, 163, 184, 0.12);
-  --shadow-accent: 0 0 24px rgba(107, 107, 240, 0.15);
+  --shadow-accent: 0 0 32px rgba(198, 244, 50, 0.18);
 }
 
 [data-theme="light"] {
@@ -39,8 +42,9 @@
   --primary: #1A1A1F;
   --secondary: #6B6B7A;
   --muted: #9A9AAA;
-  --accent: #C4183D;
-  --accent-dim: rgba(196, 24, 61, 0.08);
+  --accent: #3B3FD9;
+  --on-accent: #FFFFFF;
+  --accent-dim: rgba(59, 63, 217, 0.08);
   --known: #1DB887;
   --known-dim: rgba(29, 184, 135, 0.08);
   --weak: #E8A838;
@@ -53,7 +57,7 @@
   --tier-key-dim: rgba(45, 212, 191, 0.18);
   --tier-foundational: #94A3B8;
   --tier-foundational-dim: rgba(148, 163, 184, 0.12);
-  --shadow-accent: 0 4px 20px rgba(196, 24, 61, 0.12);
+  --shadow-accent: 0 4px 20px rgba(59, 63, 217, 0.16);
 }
 
 @layer base {
@@ -61,7 +65,7 @@
   body {
     background-color: var(--bg);
     color: var(--primary);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body), 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
@@ -84,4 +88,25 @@
     transform: scale(1);
     opacity: 0;
   }
+}
+
+/* Landing page marquee (transform-only, pauses on hover, off for reduced motion) */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-reverse .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }

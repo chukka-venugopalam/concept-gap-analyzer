@@ -6,16 +6,17 @@ export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
 const COLORS = {
-  bg: '#0A0A0F',
-  surface: '#13131A',
-  border: '#1E1E2E',
-  primary: '#F0F0F5',
-  secondary: '#7A7A9A',
-  muted: '#4A4A6A',
+  bg: '#0A0A12',
+  surface: '#14162E',
+  border: '#2A2D55',
+  primary: '#F2F3FA',
+  secondary: '#9A9CC0',
+  muted: '#5E6190',
   known: '#1DB887',
   weak: '#E8A838',
   missing: '#E85555',
   misconception: '#C44FD4',
+  accent: '#C6F432',
 }
 
 // Public, unauthenticated endpoint — same data already shown on the
