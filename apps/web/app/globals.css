@@ -15,6 +15,9 @@
   --primary: #F2F3FA;
   --secondary: #9A9CC0;
   --muted: #5E6190;
+  --font-display: 'Space Grotesk';
+  --font-body: 'Inter';
+  --font-mono: 'JetBrains Mono';
   --accent: #C6F432;
   --on-accent: #0A0A12;
   --accent-dim: rgba(198, 244, 50, 0.10);
