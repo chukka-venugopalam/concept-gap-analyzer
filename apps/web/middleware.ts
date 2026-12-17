@@ -11,7 +11,8 @@ export async function middleware(req: NextRequest) {
 
   if (demoCookie?.value) {
     const path = req.nextUrl.pathname
-    if (PUBLIC_ROUTES.includes(path)) {
+    // Only /auth bounces to the dashboard; "/" (landing) stays viewable.
+    if (path === '/auth') {
       return NextResponse.redirect(new URL('/dashboard', req.url))
     }
     return res
