@@ -30,7 +30,7 @@ Counts above are the seeded content; the landing page reads live totals from the
 | Web | Next.js 14 (App Router), React 18, Tailwind CSS, framer-motion |
 | API | FastAPI, asyncpg |
 | Database / Auth | Supabase (PostgreSQL + auth) |
-| AI | xAI API |
+| AI | Google Gemini (`gemini-3.6-flash`) |
 | Monorepo | pnpm workspaces + Turborepo |
 | Hosting | Vercel (web), Render (API) |
 
@@ -55,8 +55,8 @@ pnpm dev:web                # frontend
 pnpm dev:api                # backend (uvicorn, reload)
 ```
 
-Required environment variables (see `.env.example`):
-`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_JWT_SECRET`, `DATABASE_URL`, `XAI_API_KEY`, `NEXT_PUBLIC_API_URL`, `ALLOWED_ORIGINS`, `ENVIRONMENT`.
+Required environment variables (note: `.env.example` is stale and still lists `XAI_API_KEY`; the backend reads `GEMINI_API_KEY`):
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_JWT_SECRET`, `DATABASE_URL`, `GEMINI_API_KEY`, `NEXT_PUBLIC_API_URL`, `ALLOWED_ORIGINS`, `ENVIRONMENT`.
 
 Database: run migrations in order with `bash scripts/run-migrations.sh` (needs `psql` and `DATABASE_URL`). The script runs every file in `database/migrations/`, so only use it on a fresh database; for an existing one, run only the new files.
 
